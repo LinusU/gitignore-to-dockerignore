@@ -6,6 +6,7 @@ import { readFile } from 'node:fs/promises'
 function transformLine (line) {
   if (line.trim() === '') return ''
   if (line.startsWith('#')) return line
+  if (/^!?\*\*(?:\/|$)/.test(line)) return line
 
   if (line.startsWith('!/')) return '!' + line.slice(2)
   if (line.startsWith('!')) return '!**/' + line.slice(1)
