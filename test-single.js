@@ -6,6 +6,22 @@ function test (input, expected) {
   assert.strictEqual(convertToDockerignore(input.trim()), expected.trim())
 }
 
+/* Leading globstars */
+test(`
+**/*.o
+!**/keep.o
+**
+!**
+**.log
+`, `
+.git/
+**/*.o
+!**/keep.o
+**
+!**
+**/**.log
+`)
+
 /* Node.js */
 test(`
 /node_modules/

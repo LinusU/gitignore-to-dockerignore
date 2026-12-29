@@ -16,7 +16,7 @@ await fs.writeFile(path.join(root, 'a/.gitignore'), '/do-not-include.txt\n')
 await fs.writeFile(path.join(root, 'a/do-not-include.txt'), 'hello')
 
 await fs.mkdir(path.join(root, 'b'))
-await fs.writeFile(path.join(root, 'b/.gitignore'), '/ignore-me.txt\n*.mp4\n')
+await fs.writeFile(path.join(root, 'b/.gitignore'), '/ignore-me.txt\n*.mp4\n**/*.o\n!**/keep.o\n')
 await fs.writeFile(path.join(root, 'b/ignore-me.txt'), 'hello')
 
 await fs.mkdir(path.join(root, 'c'))
@@ -40,6 +40,8 @@ hello.txt
 # From b/.gitignore
 b/ignore-me.txt
 b/**/*.mp4
+b/**/*.o
+!b/**/keep.o
 
 # From c/.gitignore
 ## Various settings
